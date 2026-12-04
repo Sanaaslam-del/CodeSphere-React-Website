@@ -11,6 +11,7 @@ export default function Category() {
   usePageMeta(
     category ? `${category.name} Tutorials | CodeSphere` : 'Category not found | CodeSphere',
     category?.description || 'The requested CodeSphere learning category could not be found.',
+    category ? {} : { robots: 'noindex, nofollow' },
   )
   if (!category) return <div className="page-wrap"><div className="container narrow not-found">
     <span className="eyebrow">CATEGORY NOT FOUND</span><h1>This learning path is unavailable.</h1>

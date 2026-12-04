@@ -10,7 +10,7 @@ import { About, Contact, LegalPage } from './pages/InfoPages'
 import usePageMeta from './hooks/usePageMeta'
 
 function NotFound() {
-  usePageMeta('Page not found | CodeSphere', 'The requested CodeSphere page could not be found.')
+  usePageMeta('Page not found | CodeSphere', 'The requested CodeSphere page could not be found.', { robots: 'noindex, nofollow' })
   return <div className="page-wrap"><div className="container narrow not-found"><span className="eyebrow">404 · PAGE NOT FOUND</span><h1>This page wandered off.</h1><p>The page may have moved or the link may be incorrect.</p><Link className="button button-primary" to="/">Go to homepage</Link></div></div>
 }
 

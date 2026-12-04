@@ -8,7 +8,16 @@ import usePageMeta from '../hooks/usePageMeta'
 const icons = { 'HTML & CSS': Code2, JavaScript: Layers3, React: Rocket, 'Tailwind CSS': Sparkles, 'Frontend Projects': BookOpen, 'AI & Technology': Sparkles }
 
 export default function Home() {
-  usePageMeta('CodeSphere | Learn, Build & Grow', 'Practical tutorials, responsive frontend projects and thoughtful technology guides for learning modern web development.')
+  const description = 'Practical tutorials, responsive frontend projects and thoughtful technology guides for learning modern web development.'
+  usePageMeta('CodeSphere | Learn, Build & Grow', description, {
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'CodeSphere',
+      description,
+      url: window.location.origin,
+    },
+  })
   const [query, setQuery] = useState('')
   const filtered = articles.filter(a => `${a.title} ${a.excerpt} ${a.category}`.toLowerCase().includes(query.toLowerCase()))
   return <>

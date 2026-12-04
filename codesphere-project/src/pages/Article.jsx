@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Clock3 } from 'lucide-react'
 import { articles } from '../data/articles'
 import ArticleCard from '../components/ArticleCard'
@@ -6,10 +6,25 @@ import usePageMeta from '../hooks/usePageMeta'
 
 export default function Article() {
   const { slug } = useParams()
+  const location = useLocation()
   const article = articles.find(item => item.slug === slug)
+  const canonicalUrl = new URL(location.pathname, window.location.origin).href
   usePageMeta(
     article ? `${article.title} | CodeSphere` : 'Article not found | CodeSphere',
     article?.excerpt || 'The requested CodeSphere tutorial could not be found.',
+    article ? {
+      type: 'article',
+      publishedTime: new Date(article.date).toISOString(),
+      structuredData: {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.title,
+        description: article.excerpt,
+        datePublished: new Date(article.date).toISOString(),
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+        publisher: { '@type': 'Organization', name: 'CodeSphere' },
+      },
+    } : { robots: 'noindex, nofollow' },
   )
 
   if (!article) {
@@ -54,6 +69,17 @@ export default function Article() {
             <pre><code>{section.code.value}</code></pre>
           </div>}
         </section>)}
+        {article.references?.length > 0 && <aside className="article-references" aria-labelledby="references-heading">
+          <h2 id="references-heading">Official further reading</h2>
+          <ul>{article.references.map(reference => <li key={reference.url}>
+            <a href={reference.url} target="_blank" rel="noreferrer">{reference.title}</a>
+          </li>)}</ul>
+        </aside>}
+        {article.exercise && <aside className="article-practice" aria-labelledby="practice-heading">
+          <h2 id="practice-heading">Try it yourself</h2>
+          <p>{article.exercise.prompt}</p>
+          <ul>{article.exercise.checks.map(check => <li key={check}>{check}</li>)}</ul>
+        </aside>}
         <div className="article-end">
           <h2>Keep learning, one step at a time.</h2>
           <p>Explore more practical guides in the CodeSphere tutorial library.</p>

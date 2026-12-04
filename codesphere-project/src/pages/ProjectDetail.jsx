@@ -9,6 +9,7 @@ export default function ProjectDetail() {
   usePageMeta(
     project ? `${project.title} Project | CodeSphere` : 'Project not found | CodeSphere',
     project?.description || 'The requested CodeSphere project could not be found.',
+    project ? {} : { robots: 'noindex, nofollow' },
   )
 
   if (!project) {

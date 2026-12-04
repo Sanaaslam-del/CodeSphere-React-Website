@@ -44,6 +44,13 @@ export const articles = [
         paragraphs: ['A link should describe its destination, while a button should describe the action it performs. For example, “Read the Flexbox guide” is more useful than repeating “Click here.”', 'Every form field needs a programmatically associated label. Add alternative text to meaningful images; use an empty alt attribute for purely decorative images so they are not announced unnecessarily.'],
       },
     ],
+    references: [
+      { title: 'MDN: Semantics in HTML', url: 'https://developer.mozilla.org/en-US/docs/Glossary/Semantics#semantics_in_html' },
+    ],
+    exercise: {
+      prompt: 'Create a small recipe page and choose HTML elements for their meaning rather than their default appearance.',
+      checks: ['Use header, nav, main, article and footer only where their roles fit.', 'Give the page a descriptive heading structure and label every form control.', 'Navigate the page with a keyboard and check that landmarks make sense.'],
+    },
   },
   {
     id: 2, slug: 'css-flexbox-explained', title: 'CSS Flexbox Explained with Practical Examples',
@@ -89,6 +96,13 @@ export const articles = [
         paragraphs: ['Flexbox is a good fit for a row of controls, a navigation bar, a group of buttons, or vertically centering an item within a component.', 'For a layout that needs precise rows and columns at the same time, CSS Grid is usually easier to reason about. The two tools can also be combined: Grid for the page and Flexbox inside individual cards.'],
       },
     ],
+    references: [
+      { title: 'MDN: Basic concepts of Flexbox', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts' },
+    ],
+    exercise: {
+      prompt: 'Build a toolbar with a brand, search field and two action buttons using Flexbox.',
+      checks: ['Let the search field use remaining space without forcing overflow.', 'Allow controls to wrap on a narrow screen.', 'Try both row and column directions and explain which axis each alignment property affects.'],
+    },
   },
   {
     id: 3, slug: 'javascript-array-methods', title: '5 JavaScript Array Methods You Should Know',
@@ -132,6 +146,13 @@ console.log(total); // 20` },
         paragraphs: ['forEach calls a function once for each item and returns undefined. It can be useful for logging or calling an API, but it is not a replacement for map when you need a new array.', 'These methods do not await asynchronous callbacks. For sequential asynchronous work, use a for...of loop with await rather than expecting forEach to wait.'],
       },
     ],
+    references: [
+      { title: 'MDN: Array', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array' },
+    ],
+    exercise: {
+      prompt: 'Given an array of study tasks, derive a list of unfinished task names and the total minutes assigned to every task.',
+      checks: ['Use filter for unfinished tasks and map for their names.', 'Use reduce with an initial total of zero.', 'Check the result for an empty array as well as a populated one.'],
+    },
   },
   {
     id: 4, slug: 'react-components-props', title: 'React Components and Props for Beginners',
@@ -179,6 +200,15 @@ function ArticleList() {
         paragraphs: ['Prefer composing a few focused components over one large component with many unrelated branches. This makes it easier to find the source of a layout or behavior change.', 'When two components share repeated markup, extract a reusable component only when their shared behavior and meaning are genuinely the same. Clear data flow is more valuable than minimizing line count.'],
       },
     ],
+    references: [
+      { title: 'React: Your First Component', url: 'https://react.dev/learn/your-first-component' },
+      { title: 'React: Passing Props to a Component', url: 'https://react.dev/learn/passing-props-to-a-component' },
+      { title: 'React: Rendering Lists', url: 'https://react.dev/learn/rendering-lists' },
+    ],
+    exercise: {
+      prompt: 'Create a reusable status badge that receives its label and visual tone as props, then render badges from an array.',
+      checks: ['Keep the component independent of the full page.', 'Use a stable ID from each item as its list key.', 'Treat props as read-only and use semantic markup for any interactive control.'],
+    },
   },
   {
     id: 5, slug: 'tailwind-responsive-design', title: 'Responsive Design with Tailwind CSS',
@@ -210,6 +240,13 @@ function ArticleList() {
         paragraphs: ['Resize the browser gradually rather than testing only a phone preset and a desktop preset. Look for overflow, clipped labels, awkward line lengths and cards that become too narrow.', 'Test real headings and paragraphs: placeholder text often hides wrapping bugs that appear with longer content.'],
       },
     ],
+    references: [
+      { title: 'Tailwind CSS: Responsive Design', url: 'https://tailwindcss.com/docs/responsive-design' },
+    ],
+    exercise: {
+      prompt: 'Build a three-card learning path grid that starts as one column and gains columns only when the content has room.',
+      checks: ['Use unprefixed utilities for the narrow layout and breakpoint variants for wider layouts.', 'Check the layout at 320px and at an intermediate width.', 'Make sure long text wraps instead of widening the page.'],
+    },
   },
   {
     id: 6, slug: 'build-first-portfolio-project', title: 'Plan Your First Frontend Portfolio Project',
@@ -239,6 +276,13 @@ function ArticleList() {
         paragraphs: ['A strong project description says who it helps, what it can do, which technologies it uses and what you learned. Mention limitations such as demo-only storage instead of implying a backend exists.', 'Include a concise setup guide and verify that another person can run the project. Accessibility, responsive behavior and clear error states are valuable parts of the work, not just decoration.'],
       },
     ],
+    references: [
+      { title: 'MDN: Your First Website', url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website' },
+    ],
+    exercise: {
+      prompt: 'Plan a portfolio for one specific audience and build the smallest complete version that helps that audience understand your work.',
+      checks: ['Write one sentence describing the visitor and the problem the page solves.', 'Show three real project summaries with accurate features and working links.', 'Test the contact action and narrow-screen layout; do not claim a demo feature is live.'],
+    },
   },
   {
     id: 7, slug: 'ai-tools-for-developers', title: 'How Developers Can Use AI Tools Responsibly',
@@ -268,6 +312,10 @@ function ArticleList() {
         paragraphs: ['You remain responsible for code you ship, including code proposed by an assistant. Be prepared to explain how it works, what it can fail on and how it is tested.', 'Use AI to reduce friction in learning, not to skip understanding. If you cannot explain a suggestion, ask for a smaller explanation or implement it yourself.'],
       },
     ],
+    exercise: {
+      prompt: 'Ask a coding assistant to explain a small, non-sensitive function and suggest one edge-case test.',
+      checks: ['Remove credentials and personal data before sharing code.', 'Verify every API claim against the official documentation for your installed version.', 'Run the suggested test and explain why its expected result is correct.'],
+    },
   },
   {
     id: 8, slug: 'javascript-dom-events', title: 'Understanding DOM Events in JavaScript',
@@ -310,6 +358,14 @@ list.addEventListener('click', event => {
         paragraphs: ['A real button already supports keyboard activation and communicates its role to assistive technology. Use a button for an action and an anchor for navigation rather than recreating those behaviors on a generic div.', 'If custom behavior is required, provide a clear accessible name, keyboard interaction and visible focus styling.'],
       },
     ],
+    references: [
+      { title: 'MDN: EventTarget.addEventListener()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener' },
+      { title: 'MDN: Event bubbling', url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling' },
+    ],
+    exercise: {
+      prompt: 'Create a list where one listener on the parent handles clicks on each item’s remove button.',
+      checks: ['Use closest() and confirm the matched button belongs to the list.', 'Keep the action available from the keyboard with a real button.', 'Test clicks on both the button text and an icon nested inside it.'],
+    },
   },
   {
     id: 9, slug: 'accessible-html-forms', title: 'Build More Accessible HTML Forms',
@@ -335,6 +391,14 @@ list.addEventListener('click', event => {
 <p id="name-error" role="alert">Enter your name.</p>` },
       },
     ],
+    references: [
+      { title: 'W3C WAI: Labeling Controls', url: 'https://www.w3.org/WAI/tutorials/forms/labels/' },
+      { title: 'W3C WAI: User Notifications', url: 'https://www.w3.org/WAI/tutorials/forms/notifications/' },
+    ],
+    exercise: {
+      prompt: 'Build a short signup form and test its empty, invalid and successful states.',
+      checks: ['Associate a visible label with each field and use an appropriate input type.', 'Connect each validation message to its field and move focus to the first invalid field.', 'Announce the final result with a status message that does not rely on color alone.'],
+    },
   },
   {
     id: 10, slug: 'css-grid-layout-basics', title: 'CSS Grid Layout: A Practical Starting Point',
@@ -364,6 +428,13 @@ list.addEventListener('click', event => {
         paragraphs: ['Use gap for spacing between tracks, and align-items or justify-items to control items inside their cells. Use grid-column when a particular item should span more than one column.', 'Avoid positioning every item with a hard-coded row and column unless the content order is intentionally fixed; flexible placement adapts better when the number of items changes.'],
       },
     ],
+    references: [
+      { title: 'MDN: Basic concepts of grid layout', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts' },
+    ],
+    exercise: {
+      prompt: 'Lay out a set of project cards with CSS Grid so the number of columns adapts to the available width.',
+      checks: ['Use flexible track sizing instead of fixed card widths.', 'Check that a single card and an uneven final row still look intentional.', 'Test a long title at 320px and confirm there is no horizontal page overflow.'],
+    },
   },
   {
     id: 11, slug: 'javascript-async-await', title: 'JavaScript async and await, Step by Step',
@@ -381,7 +452,7 @@ getGreeting().then(message => console.log(message));` },
       },
       {
         id: 'await-a-network-request', title: 'Await each request step',
-        paragraphs: ['fetch resolves when a response arrives, including for HTTP error statuses such as 404. Check response.ok before treating the response body as successful application data.', 'Parsing JSON is also asynchronous. Await it inside the same try block so network, status and parsing failures can be reported together.'],
+        paragraphs: ['fetch resolves when a response arrives, including for HTTP error statuses such as 404. Check response.ok before treating the response body as successful application data.', 'Parsing JSON is asynchronous too. Returning response.json() lets the caller await it and handle parsing failures; use await inside a try block when this function needs to catch those failures itself.'],
         code: { language: 'js', value: `async function loadArticles() {
   const response = await fetch('/api/articles');
   if (!response.ok) {
@@ -401,6 +472,14 @@ getGreeting().then(message => console.log(message));` },
 }` },
       },
     ],
+    references: [
+      { title: 'MDN: async function', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function' },
+      { title: 'MDN: Using the Fetch API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch' },
+    ],
+    exercise: {
+      prompt: 'Write a small fetch helper and make its caller show distinct loading, success and error states.',
+      checks: ['Test a successful JSON response and a non-2xx HTTP response.', 'Test a response whose body is not valid JSON.', 'Ensure an error is surfaced instead of returning an empty list that looks successful.'],
+    },
   },
   {
     id: 12, slug: 'react-state-use-state', title: 'React State with useState: Keep the UI in Sync',
@@ -437,6 +516,14 @@ setProfile(current => ({ ...current, city: 'Karachi' }));` },
         paragraphs: ['If a value can be calculated from existing props or state during render, calculate it instead of storing a second copy. Duplicated state can drift out of sync when one copy changes but the other does not.', 'For expensive calculations, measure first and then consider memoization. Do not add complexity before there is a real performance need.'],
       },
     ],
+    references: [
+      { title: 'React: State as a Component’s Memory', url: 'https://react.dev/learn/state-a-components-memory' },
+      { title: 'React: Updating Objects in State', url: 'https://react.dev/learn/updating-objects-in-state' },
+    ],
+    exercise: {
+      prompt: 'Build a task list where a user can add an item and toggle its completed state.',
+      checks: ['Use a functional state updater when the next value depends on the previous one.', 'Create new arrays and objects rather than mutating existing state.', 'Derive the completed-task count from the list instead of storing a duplicate count.'],
+    },
   },
   {
     id: 13, slug: 'tailwind-reusable-components', title: 'Organize Tailwind CSS for Reusable Components',
@@ -474,6 +561,13 @@ setProfile(current => ({ ...current, city: 'Karachi' }));` },
 </button>` },
       },
     ],
+    references: [
+      { title: 'Tailwind CSS: Styling with Utility Classes', url: 'https://tailwindcss.com/docs/styling-with-utility-classes' },
+    ],
+    exercise: {
+      prompt: 'Make a reusable button component with primary and secondary variants using a small, explicit class map.',
+      checks: ['Keep each class string discoverable by Tailwind rather than constructing class names dynamically.', 'Provide visible focus and disabled states.', 'Use a real button for actions and an anchor for navigation.'],
+    },
   },
   {
     id: 14, slug: 'evaluate-ai-generated-code', title: 'How to Evaluate AI-Generated Code',
@@ -503,6 +597,10 @@ setProfile(current => ({ ...current, city: 'Karachi' }));` },
         paragraphs: ['Automated suggestions can speed up exploration, but they cannot take responsibility for the result. Review the diff, run relevant tests and keep only changes you understand.', 'For decisions involving personal data, security or money, use the organization’s approved process and qualified review rather than relying on an AI response.'],
       },
     ],
+    exercise: {
+      prompt: 'Review a generated helper that catches every error and returns an empty array, then decide whether its behavior matches the requirement.',
+      checks: ['Write down the expected behavior for invalid input and a failed request.', 'Replace any success-shaped fallback with an explicit error or documented empty state.', 'Run tests for the happy path and at least one failure case before accepting the change.'],
+    },
   },
 ]
 
