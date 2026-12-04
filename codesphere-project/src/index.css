@@ -492,3 +492,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .article-practice h2 { margin-top: 0; font-size: 18px; }
 .article-practice ul { margin-bottom: 0; }
+/* ads code  */
+.ad-slot { max-width: 728px; margin: 32px auto; text-align: center; }
+.ad-label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 6px; }
+.ad-creative { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; color: #fff; text-decoration: none; border-radius: 12px; background: linear-gradient(90deg, #4f46e5, #9333ea); }
+.ad-banner .ad-creative { min-height: 90px; }
+.ad-rect { max-width: 336px; }
+.ad-rect .ad-creative { min-height: 250px; }
+.ad-creative small { opacity: .8; }
